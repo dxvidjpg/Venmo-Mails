@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    @apply appearance-none bg-transparent border-0 outline-none;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .all-\[unset\] {
+    all: unset;
+  }
+}
+
+@font-face {
+  font-family: "Arial-Regular";
+  src: url("./static/satoshi-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Arial-Bold";
+  src: url("./static/ariblk.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Athletics-Bold";
+  src: url("./static/Athletics-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --basicswhite: rgba(255, 255, 255, 1);
+  --body-body-font-family: "Arial", Helvetica;
+  --body-body-font-size: 16px;
+  --body-body-font-style: normal;
+  --body-body-font-weight: 400;
+  --body-body-letter-spacing: 0px;
+  --body-body-line-height: 139.9999976158142%;
+  --body-r-font-family: "Arial", Helvetica;
+  --body-r-font-size: 16px;
+  --body-r-font-style: normal;
+  --body-r-font-weight: 400;
+  --body-r-letter-spacing: 0px;
+  --body-r-line-height: 139.9999976158142%;
+  --color-tokens-in-text-link: var(--venmo-brand-colors-venmo-digital-blue);
+  --digital-ctas-linksvenmo-digital-blue: rgba(0, 116, 222, 1);
+  --h2-48pt-font-family: "Athletics", Helvetica;
+  --h2-48pt-font-size: 48px;
+  --h2-48pt-font-style: normal;
+  --h2-48pt-font-weight: 700;
+  --h2-48pt-letter-spacing: -0.96px;
+  --h2-48pt-line-height: 100%;
+  --h3-36pt-font-family: "Athletics", Helvetica;
+  --h3-36pt-font-size: 36px;
+  --h3-36pt-font-style: normal;
+  --h3-36pt-font-weight: 700;
+  --h3-36pt-letter-spacing: -0.72px;
+  --h3-36pt-line-height: 100%;
+  --variable-collection-dark-mode-black-tint: rgba(32, 33, 36, 1);
+  --variable-collection-dark-mode-blue-tint-4: rgba(0, 30, 58, 1);
+  --variable-collection-DARK-MODE-CACTUS: rgba(6, 51, 36, 1);
+  --variable-collection-dark-mode-denim: rgba(228, 194, 248, 1);
+  --variable-collection-dark-mode-venmo-blue: rgba(76, 139, 227, 1);
+  --venmo-brand-colors-black: rgba(0, 0, 0, 1);
+  --venmo-brand-colors-black-duplicate: rgba(0, 0, 0, 1);
+  --venmo-brand-colors-ramen: rgba(255, 170, 15, 1);
+  --venmo-brand-colors-venmo-blue-tint-4: rgba(222, 239, 255, 1);
+  --venmo-brand-colors-venmo-digital-blue: rgba(0, 116, 222, 1);
+  --venmo-brand-colors-white: rgba(255, 255, 255, 1);
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-venmo-brand-colors-mode="light-mode">
+    <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-venmo-brand-colors-mode="light-mode"] {
+  --venmo-brand-colors-black: rgba(0, 0, 0, 1);
+  --venmo-brand-colors-black-duplicate: rgba(0, 0, 0, 1);
+  --venmo-brand-colors-ramen: rgba(255, 170, 15, 1);
+  --venmo-brand-colors-venmo-blue-tint-4: rgba(222, 239, 255, 1);
+  --venmo-brand-colors-white: rgba(255, 255, 255, 1);
+}
+
+[data-venmo-brand-colors-mode="dark-mode"] {
+  --venmo-brand-colors-black: rgba(255, 255, 255, 1);
+  --venmo-brand-colors-black-duplicate: rgba(255, 255, 255, 1);
+  --venmo-brand-colors-ramen: rgba(0, 85, 240, 1);
+  --venmo-brand-colors-venmo-blue-tint-4: rgba(61, 27, 0, 1);
+  --venmo-brand-colors-white: rgba(0, 0, 0, 1);
+}
+
+:root {
+  --animate-spin: spin 1s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 8s infinite;
+}
+
+.animate-spin {
+  animation: var(--animate-spin);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes image-glow {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
+  }
+
+  10% {
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  90%,
+  to {
+    background-position: calc(-100% - var(--shimmer-width)) 0;
+  }
+
+  30%,
+  60% {
+    background-position: calc(100% + var(--shimmer-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
